@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planilha Financeira Sem Complicação</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        background: #ffffff;
+        color: #222;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 42px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .highlight {
+        color: #b79b4a;
+        font-weight: bold;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #111, #222);
+        color: white;
+    }
+
+    .hero p {
+        font-size: 20px;
+        max-width: 700px;
+        margin: 20px auto;
+    }
+
+    .btn {
+        display: inline-block;
+        background: #b79b4a;
+        color: #000;
+        padding: 18px 32px;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 6px;
+        margin-top: 25px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #d6b75f;
+    }
+
+    .section {
+        margin-top: 80px;
+    }
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .card {
+        padding: 25px;
+        border-radius: 10px;
+        background: #f9f9f9;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .card h3 {
+        margin-bottom: 10px;
+        color: #b79b4a;
+    }
+
+    .cta {
+        text-align: center;
+        background: #111;
+        color: white;
+        padding: 80px 20px;
+        margin-top: 80px;
+    }
+
+    /* TOAST */
+    .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #111;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        display: none;
+        z-index: 9999;
+        max-width: 300px;
+    }
+
+    .toast strong {
+        color: #b79b4a;
+        font-size: 18px;
+    }
+
+    .countdown {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #ff5252;
+    }
+
+    .testimonials {
+    background: #f7f7f7;
+    padding: 80px 20px;
+}
+
+.testimonials h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 50px;
+}
+
+.testimonial-grid {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.testimonial {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.testimonial p {
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.testimonial .name {
+    font-weight: bold;
+    color: #b79b4a;
+}
+
+.testimonial .role {
+    font-size: 14px;
+    color: #666;
+}
+.final-cta {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #fff;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.final-cta h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.final-cta p {
+    font-size: 20px;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+}
+
+.final-cta ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 35px;
+}
+
+.final-cta ul li {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #d4af37, #b8962e);
+    color: #000;
+    padding: 20px 45px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+}
+
+.urgency {
+    margin-top: 25px;
+    font-size: 16px;
+    color: #facc15;
+}
+.guarantee {
+    margin-top: 40px;
+    font-size: 16px;
+    color: #e5e7eb;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+.guarantee strong {
+    color: #facc15;
+}   
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(212,175,55,0.6);
+    }
+    70% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 18px rgba(212,175,55,0);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(212,175,55,0);
+    }
+}
+
+.cta-button {
+    animation: pulse 3s infinite;
+}
+.microcopy {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #e5e7eb;
+    opacity: 0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Organize seu dinheiro em 2026<br> <span class="highlight">sem complicação</span></h1>
+    <p>Se você sente que o dinheiro entra, sai e no fim do mês não sobra nada, essa planilha vai mudar totalmente a forma como você controla suas finanças.</p>
+    <a href="https://pay.kiwify.com.br/eIist6j" class="btn">QUERO ORGANIZAR MINHAS FINANÇAS AGORA</a>
+</section>
+
+<div class="container">
+
+    <!-- PROBLEMA -->
+    <section class="section">
+        <h2>Você se identifica com isso?</h2>
+        <p>❌ Não sabe exatamente quanto gasta por mês  
+        <br>❌ Vive no aperto, mesmo ganhando bem  
+        <br>❌ Não consegue guardar dinheiro  
+        <br>❌ Não tem controle de despesas e investimentos</p>
+        <p>Isso não é falta de dinheiro. É falta de <strong>organização financeira</strong>.</p>
+    </section>
+
+    <!-- SOLUÇÃO -->
+    <section class="section">
+        <h2>A solução é simples (e funciona)</h2>
+        <p>A <strong>Planilha Financeira Sem Complicação</strong> foi criada para pessoas comuns, que querem clareza, controle e tranquilidade financeira — sem termos difíceis ou planilhas confusas.</p>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="section">
+        <h2>O que você vai conseguir</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Controle Total</h3>
+                <p>Saiba exatamente para onde seu dinheiro está indo.</p>
+            </div>
+            <div class="card">
+                <h3>Orçamento Inteligente</h3>
+                <p>Defina limites e evite gastos desnecessários.</p>
+            </div>
+            <div class="card">
+                <h3>Dashboard Visual</h3>
+                <p>Veja tudo de forma clara e simples.</p>
+            </div>
+            <div class="card">
+                <h3>Mais Tranquilidade</h3>
+                <p>Menos estresse, mais controle e segurança.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE RECEBE -->
+    <section class="section">
+        <h2>O que vem na planilha</h2>
+        <p>
+            ✔ Instruções simples de uso  
+            <br>✔ Categorias e subcategorias editáveis  
+            <br>✔ Orçamento mensal e anual  
+            <br>✔ Lançamentos mês a mês  
+            <br>✔ Dashboard automático  
+            <br>✔ Relatórios completos
+        </p>
+    </section>
+
+</div>
+
+<!-- CTA FINAL -->
+<section class="cta">
+    <h2>Essa planilha pode mudar completamente seu 2026</h2>
+    <p>Organização financeira não é luxo. É liberdade.</p>
+    <a href="https://pay.kiwify.com.br/eIist6j" class="btn">COMPRAR AGORA</a>
+</section>
+
+<section class="final-cta">
+    <h2>Comece agora a organizar seu dinheiro e vire o jogo em 2026</h2>
+
+    <p>
+        Você não precisa ganhar mais para viver melhor.
+        Precisa apenas de clareza e controle sobre seu dinheiro.
+        A <strong>Planilha Financeira Sem Complicação</strong> foi criada para isso.
+    </p>
+
+    <ul>
+        <li>✔ Controle total das suas receitas, despesas e investimentos</li>
+        <li>✔ Planejamento mensal e anual sem dor de cabeça</li>
+        <li>✔ Dashboard visual simples e direto</li>
+        <li>✔ Ideal para quem quer organização de verdade</li>
+    </ul>
+
+    <a href="https://pay.kiwify.com.br/eIist6j" class="cta-button"  id="ctaButton">
+        QUERO ORGANIZAR MINHAS FINANÇAS AGORA
+    </a>
+    <div class="microcopy">
+    🔒 Compra segura • ⚡ Acesso imediato após o pagamento
+</div>
+
+    <div class="urgency">
+        ⏰ Cupom exclusivo liberado por tempo limitado
+    </div>
+           <div class="guarantee">
+    <strong>Garantia incondicional de 7 dias.</strong><br>
+    Se você não gostar ou achar que a planilha não é pra você,
+    é só pedir o reembolso dentro de 7 dias, desde que delete a mesma. Simples assim.
+</div>
+</section>
+
+
+<section class="testimonials">
+    <h2>Quem já está usando recomenda</h2>
+
+    <div class="testimonial-grid">
+
+        <div class="testimonial">
+            <p>“Sempre tentei me organizar, mas nunca conseguia manter. Essa planilha é simples de verdade. Em dois meses já consegui reduzir gastos que eu nem sabia que tinha.”</p>
+            <div class="name">Mariana Alves</div>
+            <div class="role">Analista Administrativa</div>
+        </div>
+
+        <div class="testimonial">
+            <p>“O dashboard é o que mais me ajudou. Bater o olho e saber se estou gastando demais mudou totalmente meu controle financeiro.”</p>
+            <div class="name">Rafael Moreira</div>
+            <div class="role">Autônomo</div>
+        </div>
+
+        <div class="testimonial">
+            <p>“Já tinha testado outras planilhas, mas eram confusas. Essa é direta, sem enrolação. Hoje sei exatamente quanto posso gastar por mês.”</p>
+            <div class="name">Camila Souza</div>
+            <div class="role">Professora</div>
+        </div>
+
+        <div class="testimonial">
+            <p>“Com essa planilha consegui separar melhor gastos pessoais e investimentos. Parece simples, mas faz toda a diferença.”</p>
+            <div class="name">Lucas Ferreira</div>
+            <div class="role">Desenvolvedor</div>
+        </div>
+
+        <div class="testimonial">
+            <p>“Achei que fosse só mais uma planilha, mas realmente funciona. Hoje tenho muito mais clareza financeira e menos ansiedade.”</p>
+            <div class="name">Patrícia Lima</div>
+            <div class="role">Empresária</div>
+        </div>
+
+        <div class="testimonial">
+            <p>“Vale cada centavo. Em poucas semanas já consegui me organizar melhor do que em anos tentando sozinho.”</p>
+            <div class="name">Bruno Martins</div>
+            <div class="role">Vendedor</div>
+        </div>
+    </div>
+</section>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    <strong>🎁 CUPOM EXCLUSIVO E LIMITADO</strong>
+    <p>Use o cupom <strong>SEMCOMPLICACAO15</strong> e ganhe <strong>15% de desconto</strong>.</p>
+    <div class="countdown" id="countdown"></div>
+</div>
+<script>
+let toastShown = false;
+let countdownInterval;
+
+setTimeout(() => {
+    if (!toastShown) {
+        toastShown = true;
+
+        const toast = document.getElementById('toast');
+        const ctaButton = document.getElementById('ctaButton');
+
+        toast.style.display = 'block';
+
+        if (ctaButton) {
+            ctaButton.innerText = 'APLICAR CUPOM E FINALIZAR COMPRA';
+        }
+
+        let timeLeft = 600; // 10 minutos
+
+        function updateCountdown() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+
+            document.getElementById('countdown').innerText =
+                `⏰ Cupom expira em ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+            if (timeLeft <= 0) {
+                clearInterval(countdownInterval);
+                toast.style.display = 'none';
+
+                if (ctaButton) {
+                    ctaButton.innerText = 'QUERO ORGANIZAR MINHAS FINANÇAS AGORA';
+                }
+            }
+
+            timeLeft--;
+        }
+
+        updateCountdown();
+        countdownInterval = setInterval(updateCountdown, 1000);
+    }
+}, 60000); // 1 minuto na página
+</script>
+
+</body>
+</html>
